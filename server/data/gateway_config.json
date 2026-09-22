@@ -1,0 +1,11 @@
+{
+  "webhookUrl": "https://discord.com/api/webhooks/1552062450017374259/-kGC-AyS6YDdHhUFtLeRNQh3TqMK0_byDNCgwSB2x-0jxDAejsmiLkiTdvQzhE1YQs-d",
+  "notifyOnCritical": true,
+  "notifyOnApproval": true,
+  "strictZeroTrust": true,
+  "rateLimit": 60,
+  "lowMax": 30,
+  "medMax": 70,
+  "highMax": 89,
+  "auditRetentionDays": 365
+}
