@@ -167,6 +167,30 @@ Open your browser to:
 
 ---
 
+## 🌐 Public Cloud Deployment (Shareable Link)
+
+The Express backend automatically serves the built React frontend (`client/dist`) in production, so both the UI and `/api/*` endpoints run from a single public URL.
+
+### Option A: 1-Click Deploy on Render (Free Tier)
+1. Push your latest changes to GitHub.
+2. Click below (or open Render Dashboard $\rightarrow$ **New Blueprint** $\rightarrow$ select this repo):
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Lavanya2006-10/AI-Agent-Security-Gateway-)
+
+Render uses [`render.yaml`](./render.yaml) automatically:
+- **Build Command:** `npm run build`
+- **Start Command:** `npm start`
+- **Health Check:** `/api/health`
+
+### Option B: Docker / Railway / Koyeb
+A production [`Dockerfile`](./Dockerfile) is included. Build and run with:
+```bash
+npm run build
+npm start
+```
+
+---
+
 ## 🔌 API Endpoints Reference
 
 | Method | Endpoint | Description |

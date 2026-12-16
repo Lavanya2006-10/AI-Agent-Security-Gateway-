@@ -3,9 +3,12 @@ import { Terminal, Play, X, RotateCcw, Copy, Check, ShieldCheck, Database, Ban }
 import { gatewayApi } from '../../api/gatewayApi';
 
 export const AgentTerminalModal = ({ open, onClose }) => {
+  const controlPlaneUrl =
+    typeof window !== 'undefined' ? `${window.location.origin}/api` : 'http://localhost:5000/api';
+
   const [logs, setLogs] = useState([
     { text: 'AI Agent Gateway Python/Node SDK [v1.4.0]', type: 'info' },
-    { text: 'Connected to control plane: http://localhost:5000/api', type: 'info' },
+    { text: `Connected to control plane: ${controlPlaneUrl}`, type: 'info' },
     { text: "Type or click 'Run Autonomous Agent Script' to dispatch live agent telemetry.", type: 'system' },
   ]);
   const [running, setRunning] = useState(false);

@@ -66,8 +66,13 @@ export const SettingsPage = () => {
     }
   };
 
+  const mockWebhookUrl =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}/api/settings/mock-webhook`
+      : 'http://localhost:5000/api/settings/mock-webhook';
+
   const handleTestWebhook = async () => {
-    const target = webhookUrl.trim() || 'http://localhost:5000/api/settings/mock-webhook';
+    const target = webhookUrl.trim() || mockWebhookUrl;
     setTestingWebhook(true);
     try {
       const res = await gatewayApi.testWebhook(target);
@@ -212,8 +217,8 @@ export const SettingsPage = () => {
                 <button
                   type="button"
                   onClick={() => {
-                    setWebhookUrl('http://localhost:5000/api/settings/mock-webhook');
-                    showToast('Loaded Local Virtual SOC Webhook (Safe for College Wi-Fi / Offline)', 'info');
+                    setWebhookUrl(mockWebhookUrl);
+                    showToast('Loaded Virtual SOC Webhook (Safe for Offline / Public Demo)', 'info');
                   }}
                   className="text-[10px] text-cyan-400 hover:text-cyan-300 underline font-semibold"
                 >
@@ -225,7 +230,7 @@ export const SettingsPage = () => {
                   type="url"
                   value={webhookUrl}
                   onChange={(e) => setWebhookUrl(e.target.value)}
-                  placeholder="https://discord.com/api/webhooks/... or http://localhost:5000/api/settings/mock-webhook"
+                  placeholder={`https://discord.com/api/webhooks/... or ${mockWebhookUrl}`}
                   className="flex-1 px-3 py-2 rounded-xl bg-[#070B14] border border-slate-700 text-xs text-white font-mono focus:outline-none focus:border-cyan-500"
                 />
                 <button
